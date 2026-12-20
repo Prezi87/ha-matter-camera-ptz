@@ -19,8 +19,8 @@ affiliated with Aqara, Home Assistant, HACS or the Matter.js maintainers.
 
 The Aqara G350 has also been tested behind an **OpenWrt firewall blocking camera WAN**:
 video, PTZ, privacy sensor state, and native privacy switch continue to work
-locally. When WAN was blocked, the first live image took approximately **7 seconds**;
-the behavior appears linked to G350's WAN-dependent startup, and is documented in [issue #3](https://github.com/Prezi87/ha-matter-camera-ptz/issues/3).
+locally. In earlier tests using native Matter WebRTC, the first live image after privacy OFF took approximately **5–7 seconds**;
+the behavior is documented in [issue #3](https://github.com/Prezi87/ha-matter-camera-ptz/issues/3). A later firmware update enabled ONVIF video, which was observed to start much faster in a hybrid configuration described below.
 
 ## Documentation
 
@@ -133,6 +133,48 @@ available when a camera does not support native privacy control:
 [legacy example](examples/legacy_vendor_scenes_card.yaml).
 An external WebRTC Camera/go2rtc stream can also be used as fallback by
 setting `stream` or `camera_entity` instead of `native_camera_entity`.
+
+### Tested hybrid: ONVIF video + Matter PTZ/privacy (G350)
+
+After upgrading an Aqara Camera Hub G350 to firmware **4.5.91_0008.0017**, a
+user verified the built-in Home Assistant **ONVIF** camera entity works directly
+as `native_camera_entity` in the bundled **v0.3.1** card. No code change or
+reinstallation is needed. The card embeds Home Assistant's standard
+`picture-entity` live view, so this field is not restricted to Matter video.
+
+1. Add the G350 using Home Assistant's built-in ONVIF integration. In the
+   tested installation its ONVIF TCP port was **5000**, using credentials
+   configured for local camera access; confirm these details for your device.
+2. Keep the existing Matter Camera PTZ integration, PTZ button, privacy switch
+   and privacy status sensor as they are.
+3. In the existing Lovelace card change **only** the video source to the
+   **ONVIF** camera entity ID. For example:
+
+```yaml
+type: custom:matter-camera-ptz-card
+title: Aqara G350 (ONVIF video + Matter PTZ)
+native_camera_entity: camera.living_room_aqara_camera_hub_g350_stream_main
+ptz_entity: button.YOUR_MATTER_PTZ_BUTTON
+privacy_switch_entity: switch.YOUR_MATTER_PRIVACY_MODE
+privacy_status_entity: binary_sensor.YOUR_MATTER_LIVE_VIEW_BLOCKED
+privacy_resume_delay_ms: 1000
+```
+
+Replace `camera.living_room_aqara_camera_hub_g350_stream_main` and the Matter
+entity placeholders with your actual HA entity IDs. Do not configure both
+`native_camera_entity` and `camera_entity` in the same card.
+
+**Observed:** with camera WAN blocked by OpenWrt, this ONVIF path displayed a
+fresh image *almost immediately* after leaving privacy mode, versus roughly
+**5–7 seconds** through Matter WebRTC in the earlier tests. This is a
+**single-device user observation**, not a guaranteed timing benchmark; firmware
+and stream behavior may differ. Home Assistant logged
+`PTZ actions are not supported on device 'Aqara Camera Hub G350'` for ONVIF:
+movement and physical privacy remain controlled through **Matter**.
+
+The original Matter WebRTC source remains supported. ONVIF is optional,
+and the hybrid setup is a documentation-only configuration of existing v0.3.1
+features; it is **not** an ONVIF PTZ implementation.
 
 ## PTZ action
 

@@ -8,9 +8,21 @@ No. Pair the camera to Matter Server first. This integration consumes the Matter
 
 No for the tested native Matter WebRTC path. Aqara G350 also exposes RTSP, but that fallback was not adopted into v0.3.1.
 
+**Can I use ONVIF video with the existing Matter PTZ card?**
+
+Yes. On G350 firmware `4.5.91_0008.0017`, add the camera via Home
+Assistant ONVIF (port `5000` worked in the tested setup) and use the new
+ONVIF `camera` entity as the card's `native_camera_entity`. Keep the
+existing Matter `ptz_entity` and privacy entities. See [[Lovelace-Card]].
+
+**Does ONVIF provide G350 PTZ?**
+
+Not in the tested HA setup: the ONVIF integration logged `PTZ actions are
+not supported on device 'Aqara Camera Hub G350'`. Matter PTZ is still used.
+
 **Can I keep my G350 offline?**
 
-Yes, tested with an OpenWrt WAN block while retaining LAN/IPv6 communication. Expect approximately 5–7 seconds until the first fresh frame after leaving privacy mode. See [[Offline-G350-and-Networking]].
+Yes, tested with an OpenWrt WAN block while retaining LAN/IPv6 communication. Earlier **Matter WebRTC** tests showed around 5–7 seconds after privacy OFF; ONVIF video on G350 firmware `4.5.91_0008.0017` was later observed to appear almost immediately. See [[Offline-G350-and-Networking]].
 
 **Does Privacy ON actually retract the G350 lens?**
 

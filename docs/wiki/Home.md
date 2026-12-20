@@ -7,7 +7,7 @@ Community integration for **Home Assistant**, providing local **Matter 1.5** cam
 ## Start here
 
 - [[Installation]] — requirements, HACS installation and first pairing
-- [[Lovelace-Card]] — integrated live video and circular PTZ joystick
+- [[Lovelace-Card]] — integrated video and circular PTZ joystick, including ONVIF + Matter hybrid
 - [[Privacy-and-PTZ]] — privacy behavior, movement settings and entity semantics
 - [[Offline-G350-and-Networking]] — running G350 locally with WAN blocked
 - [[Troubleshooting]] — diagnosing camera streams, ICE and entity issues
@@ -22,7 +22,7 @@ Community integration for **Home Assistant**, providing local **Matter 1.5** cam
 | Pan / tilt / zoom (Matter cluster 1362) | Tested |
 | Privacy switch and status sensors | Tested |
 | Physical lens retracts on privacy ON | Observed on G350 only |
-| Camera operation with WAN blocked | Tested; slower live start |
+| Camera operation with WAN blocked | Tested; Matter WebRTC previously started in 5–7 seconds |\n| ONVIF video as card source on firmware 4.5.91_0008.0017 | Tested; near-immediate live view observed with WAN blocked |\n| ONVIF PTZ on G350 | Not advertised as supported to Home Assistant; Matter PTZ works |
 
 A functioning Matter Server (API schema **14+**) is required. Commission the camera with that server first; the integration does **not** perform pairing itself.
 

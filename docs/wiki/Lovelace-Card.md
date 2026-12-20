@@ -40,6 +40,43 @@ zoom_repeat_ms: 3500
 
 Replace all placeholders with your **actual HA entity IDs**. The PTZ entity can be any one of the six PTZ buttons provided by the integration; the card calls the `matter_camera_ptz.move` action. Privacy fields are optional if the camera lacks those capabilities.
 
+## Tested G350 hybrid: ONVIF live view + Matter controls
+
+On **Aqara Camera Hub G350 firmware 4.5.91_0008.0017** the existing v0.3.1
+Lovelace card was tested with an ONVIF camera entity passed as
+`native_camera_entity`. Despite the option's name, it embeds Home Assistant's
+regular `picture-entity` live view and is not Matter-only.
+
+- Add G350 via the built-in **ONVIF** integration (port **5000** worked in the
+  tested setup; configure locally provisioned camera credentials).
+- Keep existing **Matter** PTZ and privacy entities.
+- Use the **ONVIF** `camera` entity for the video field:
+
+```yaml
+type: custom:matter-camera-ptz-card
+title: Aqara G350 (ONVIF video + Matter PTZ)
+native_camera_entity: camera.living_room_aqara_camera_hub_g350_stream_main
+ptz_entity: button.YOUR_MATTER_PTZ_BUTTON
+privacy_switch_entity: switch.YOUR_MATTER_PRIVACY_MODE
+privacy_status_entity: binary_sensor.YOUR_MATTER_LIVE_VIEW_BLOCKED
+privacy_resume_delay_ms: 1000
+```
+
+Replace the example IDs with actual entities from your installation. Keep one
+video-source option; don't set `camera_entity` alongside
+`native_camera_entity`.
+
+With the camera isolated from the internet via OpenWrt, the user observed an
+**almost immediate fresh ONVIF image** after switching privacy OFF, while the
+previous Matter WebRTC testing showed a **5–7-second** startup. This is a
+user observation on one G350, not a guaranteed performance result. The
+Home Assistant ONVIF log said
+`PTZ actions are not supported on device 'Aqara Camera Hub G350'`, so the
+joystick still uses Matter. Physical privacy also stays on Matter.
+
+No integration code changes or new release are required for this setup.
+Native Matter WebRTC remains a fully supported option.
+
 ## How controls behave
 
 - Pan and tilt: press duration controls the relative movement; a command is sent on release.
@@ -50,4 +87,4 @@ Replace all placeholders with your **actual HA entity IDs**. The PTZ entity can 
 
 See [[Privacy-and-PTZ]] and [[Troubleshooting]].
 
-The published v0.3.1 uses **native Matter WebRTC** by default. RTSP is **not** required and the experimental RTSP privacy overlay was not merged.
+The published v0.3.1 supports **native Matter WebRTC**, and its existing `native_camera_entity` field can also display an HA ONVIF camera entity (as tested above). RTSP-specific card code was not merged.
