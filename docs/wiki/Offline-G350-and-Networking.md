@@ -16,7 +16,18 @@ After leaving privacy mode, the first current video frame generally took approxi
 
 Tests included direct Matter Server Live View and Generic Camera RTSP, both exhibiting delayed **fresh video** after privacy wake with WAN blocked. An OpenWrt `REJECT` rule returned ICMP unreachable quickly, but G350 continued attempts to external STUN endpoints. Supplying `ice_servers: []` to the stream request did not help. These results **suggest** camera/firmware WAN-dependent startup behavior; the root cause was **not conclusively established**.
 
-**The project accepts this delay for offline G350 operation**. See [issue #3](https://github.com/Prezi87/ha-matter-camera-ptz/issues/3).
+These measurements describe the **earlier Matter WebRTC/RTSP tests**, not every
+video path after later firmware updates. On G350 firmware
+**4.5.91_0008.0017**, the built-in HA ONVIF camera entity (port **5000** in
+the tested installation) was observed to show a fresh image **almost
+immediately**, even with camera WAN blocked. Matter still supplies PTZ and
+physical privacy because HA reported ONVIF PTZ unsupported on this device.
+The existing v0.3.1 card can use that ONVIF entity as
+`native_camera_entity`; see [[Lovelace-Card]].
+
+The original Matter WebRTC delay is tracked in
+[issue #3](https://github.com/Prezi87/ha-matter-camera-ptz/issues/3).
+A faster ONVIF path does not prove the firmware fixed Matter WebRTC's startup.
 
 ## OpenWrt verification (illustrative)
 
@@ -34,4 +45,4 @@ Never copy fixed device identifiers or IP addresses from someone else's setup. I
 
 ## Design decision
 
-The v0.3.1 integration stays with native Matter WebRTC. RTSP was evaluated but not adopted for this workflow because fresh frames after privacy OFF were similarly delayed.
+The v0.3.1 backend retains native Matter WebRTC. A **documentation-only** hybrid setup now uses the Home Assistant ONVIF camera entity for the card's live video while preserving Matter for PTZ and privacy. No RTSP-specific code was merged into the integration.
