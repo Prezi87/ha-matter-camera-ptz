@@ -87,4 +87,4 @@ Native Matter WebRTC remains a fully supported option.
 
 See [[Privacy-and-PTZ]] and [[Troubleshooting]].
 
-The published v0.3.1 supports **native Matter WebRTC**, and its existing \`native_camera_entity\` field can also display an HA ONVIF camera entity (as tested above). RTSP-specific card code was not merged.
+The published v0.3.1 supports **native Matter WebRTC**, and its existing `native_camera_entity` field can also display an HA ONVIF camera entity (as tested above). RTSP-specific card code was not merged.
