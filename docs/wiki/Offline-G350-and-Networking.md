@@ -16,18 +16,19 @@ After leaving privacy mode, the first current video frame generally took approxi
 
 Tests included direct Matter Server Live View and Generic Camera RTSP, both exhibiting delayed **fresh video** after privacy wake with WAN blocked. An OpenWrt `REJECT` rule returned ICMP unreachable quickly, but G350 continued attempts to external STUN endpoints. Supplying `ice_servers: []` to the stream request did not help. These results **suggest** camera/firmware WAN-dependent startup behavior; the root cause was **not conclusively established**.
 
-These measurements describe the **earlier Matter WebRTC/RTSP tests**, not every
-video path after later firmware updates. On G350 firmware
-**4.5.91_0008.0017**, the built-in HA ONVIF camera entity (port **5000** in
-the tested installation) was observed to show a fresh image **almost
-immediately**, even with camera WAN blocked. Matter still supplies PTZ and
-physical privacy because HA reported ONVIF PTZ unsupported on this device.
-The existing v0.3.1 card can use that ONVIF entity as
-`native_camera_entity`; see [[Lovelace-Card]].
+On G350 firmware **4.5.91_0008.0017**, ONVIF video works with the
+built-in Home Assistant ONVIF integration (port **5000** in the tested setup)
+and can be used as `native_camera_entity` in the existing v0.3.1 card;
+Matter still supplies PTZ and physical privacy. See [[Lovelace-Card]].
 
-The original Matter WebRTC delay is tracked in
+**Correction to initial ONVIF findings:** the apparently immediate ONVIF
+picture was tested shortly after camera WAN access was disabled. Repeating
+the observation **after prolonged isolation** showed a delay in fresh video
+on **both ONVIF and Matter**. Therefore ONVIF is **not a demonstrated
+workaround** for the offline startup delay. The 5–7-second Matter result
+above comes from earlier measurements; the new ONVIF delay was not precisely
+timed. The issue remains documented in
 [issue #3](https://github.com/Prezi87/ha-matter-camera-ptz/issues/3).
-A faster ONVIF path does not prove the firmware fixed Matter WebRTC's startup.
 
 ## OpenWrt verification (illustrative)
 

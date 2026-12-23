@@ -22,7 +22,7 @@ not supported on device 'Aqara Camera Hub G350'`. Matter PTZ is still used.
 
 **Can I keep my G350 offline?**
 
-Yes, tested with an OpenWrt WAN block while retaining LAN/IPv6 communication. Earlier **Matter WebRTC** tests showed around 5–7 seconds after privacy OFF; ONVIF video on G350 firmware `4.5.91_0008.0017` was later observed to appear almost immediately. See [[Offline-G350-and-Networking]].
+Yes, tested with an OpenWrt WAN block while retaining LAN/IPv6 communication. Earlier Matter WebRTC tests showed around 5–7 seconds after privacy OFF. **After prolonged WAN isolation, both ONVIF and Matter may show delayed fresh video** on G350 firmware `4.5.91_0008.0017`; the initially reported almost-immediate ONVIF result was measured too soon after disconnecting WAN. See [[Offline-G350-and-Networking]].
 
 **Does Privacy ON actually retract the G350 lens?**
 

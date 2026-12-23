@@ -66,11 +66,13 @@ Replace the example IDs with actual entities from your installation. Keep one
 video-source option; don't set `camera_entity` alongside
 `native_camera_entity`.
 
-With the camera isolated from the internet via OpenWrt, the user observed an
-**almost immediate fresh ONVIF image** after switching privacy OFF, while the
-previous Matter WebRTC testing showed a **5–7-second** startup. This is a
-user observation on one G350, not a guaranteed performance result. The
-Home Assistant ONVIF log said
+An initial test suggested almost immediate ONVIF video, but it was run
+shortly after camera WAN access was blocked. **After prolonged WAN isolation,
+fresh ONVIF video also starts with a delay, just as Matter WebRTC does.**
+A sustained-offline speed advantage for ONVIF has **not** been verified.
+Earlier Matter WebRTC tests measured roughly 5–7 seconds; no precise
+ONVIF startup timing was established in the longer-isolation test.
+The Home Assistant ONVIF log said
 `PTZ actions are not supported on device 'Aqara Camera Hub G350'`, so the
 joystick still uses Matter. Physical privacy also stays on Matter.
 
