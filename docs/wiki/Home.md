@@ -22,7 +22,9 @@ Community integration for **Home Assistant**, providing local **Matter 1.5** cam
 | Pan / tilt / zoom (Matter cluster 1362) | Tested |
 | Privacy switch and status sensors | Tested |
 | Physical lens retracts on privacy ON | Observed on G350 only |
-| Camera operation with WAN blocked | Tested; Matter WebRTC previously started in 5–7 seconds |\n| ONVIF video as card source on firmware 4.5.91_0008.0017 | Tested; near-immediate live view observed with WAN blocked |\n| ONVIF PTZ on G350 | Not advertised as supported to Home Assistant; Matter PTZ works |
+| Camera operation with WAN blocked | Tested; prolonged isolation may delay fresh video on both Matter and ONVIF |
+| ONVIF video as card source on firmware 4.5.91_0008.0017 | Tested; no confirmed speed benefit after prolonged WAN isolation |
+| ONVIF PTZ on G350 | Not advertised as supported to Home Assistant; Matter PTZ works |
 
 A functioning Matter Server (API schema **14+**) is required. Commission the camera with that server first; the integration does **not** perform pairing itself.
 

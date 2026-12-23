@@ -20,7 +20,7 @@ affiliated with Aqara, Home Assistant, HACS or the Matter.js maintainers.
 The Aqara G350 has also been tested behind an **OpenWrt firewall blocking camera WAN**:
 video, PTZ, privacy sensor state, and native privacy switch continue to work
 locally. In earlier tests using native Matter WebRTC, the first live image after privacy OFF took approximately **5–7 seconds**;
-the behavior is documented in [issue #3](https://github.com/Prezi87/ha-matter-camera-ptz/issues/3). A later firmware update enabled ONVIF video, which was observed to start much faster in a hybrid configuration described below.
+the behavior is documented in [issue #3](https://github.com/Prezi87/ha-matter-camera-ptz/issues/3). Firmware 4.5.91_0008.0017 additionally supports an ONVIF video source for the existing card, but later testing confirmed that **prolonged camera WAN isolation can delay fresh video on both ONVIF and Matter**.
 
 ## Documentation
 
@@ -164,11 +164,13 @@ Replace `camera.living_room_aqara_camera_hub_g350_stream_main` and the Matter
 entity placeholders with your actual HA entity IDs. Do not configure both
 `native_camera_entity` and `camera_entity` in the same card.
 
-**Observed:** with camera WAN blocked by OpenWrt, this ONVIF path displayed a
-fresh image *almost immediately* after leaving privacy mode, versus roughly
-**5–7 seconds** through Matter WebRTC in the earlier tests. This is a
-**single-device user observation**, not a guaranteed timing benchmark; firmware
-and stream behavior may differ. Home Assistant logged
+**Updated test result:** an initial impression that ONVIF displayed fresh
+video almost immediately proved misleading: that test was performed shortly
+after disconnecting the camera from the internet. **After a longer period of
+WAN isolation, both ONVIF and Matter exhibit a startup delay** on the tested
+G350. There is no verified ONVIF speed advantage for sustained offline use.
+The previously measured **5–7-second** Matter WebRTC delay is historical;
+the latest ONVIF delay has not been measured precisely. Home Assistant logged
 `PTZ actions are not supported on device 'Aqara Camera Hub G350'` for ONVIF:
 movement and physical privacy remain controlled through **Matter**.
 
